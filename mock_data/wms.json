@@ -1,0 +1,42 @@
+{
+  "MAT-001": {
+    "material_id": "MAT-001",
+    "physical_available": 0,
+    "receiving_pending": 40,
+    "quality_frozen": 0,
+    "expired_qty": 0,
+    "reserved": 0,
+    "other_warehouse_qty": 40,
+    "as_of": "now"
+  },
+  "MAT-002": {
+    "material_id": "MAT-002",
+    "physical_available": 50,
+    "receiving_pending": 0,
+    "quality_frozen": 0,
+    "expired_qty": 0,
+    "reserved": 0,
+    "other_warehouse_qty": 0,
+    "as_of": "now-10m"
+  },
+  "MAT-003": {
+    "material_id": "MAT-003",
+    "physical_available": 30,
+    "receiving_pending": 0,
+    "quality_frozen": 20,
+    "expired_qty": 0,
+    "reserved": 0,
+    "other_warehouse_qty": 0,
+    "as_of": "now"
+  },
+  "MAT-004": {
+    "material_id": "MAT-004",
+    "physical_available": 100,
+    "receiving_pending": 0,
+    "quality_frozen": 0,
+    "expired_qty": 0,
+    "reserved": 0,
+    "other_warehouse_qty": 0,
+    "as_of": "now"
+  }
+}

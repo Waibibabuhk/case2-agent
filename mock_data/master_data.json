@@ -1,0 +1,28 @@
+{
+  "warehouses": {
+    "WH-A": {"name": "主仓", "type": "main"},
+    "WH-B": {"name": "备仓", "type": "secondary"}
+  },
+  "orders": {
+    "SO-1001": {"material_id": "MAT-001", "qty": 40, "due_date": "now+3d", "status": "planned"},
+    "SO-1002": {"material_id": "MAT-001", "qty": 30, "due_date": "now+5d", "status": "planned"},
+    "SO-1003": {"material_id": "MAT-002", "qty": 20, "due_date": "now+2d", "status": "planned"},
+    "SO-1004": {"material_id": "MAT-003", "qty": 10, "due_date": "now+4d", "status": "planned"}
+  },
+  "purchase_orders": {
+    "PO-2001": {"material_id": "MAT-001", "supplier_id": "SUP-001", "qty": 40, "promised_date": "now+5d", "status": "open"},
+    "PO-2002": {"material_id": "MAT-002", "supplier_id": "SUP-001", "qty": 20, "promised_date": "now+3d", "status": "open"},
+    "PO-2003": {"material_id": "MAT-003", "supplier_id": "SUP-002", "qty": 15, "promised_date": "now+3d", "status": "open"},
+    "PO-2004": {"material_id": "MAT-004", "supplier_id": "SUP-002", "qty": 10, "promised_date": "now+3d", "status": "open"}
+  },
+  "suppliers": {
+    "SUP-001": {"name": "供应商A", "contact": "supplier-a@example.com"},
+    "SUP-002": {"name": "供应商B", "contact": "supplier-b@example.com"}
+  },
+  "material_warehouse": {
+    "MAT-001": {"main_warehouse": "WH-A", "available_warehouses": ["WH-B"]},
+    "MAT-002": {"main_warehouse": "WH-A", "available_warehouses": ["WH-B"]},
+    "MAT-003": {"main_warehouse": "WH-A", "available_warehouses": []},
+    "MAT-004": {"main_warehouse": "WH-A", "available_warehouses": []}
+  }
+}

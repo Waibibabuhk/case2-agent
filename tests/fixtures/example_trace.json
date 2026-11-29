@@ -1,0 +1,1654 @@
+{
+  "_comment": "由 scripts/export_trace.py 从真实运行导出：run → select → approve → execute。压缩为单个 JSON，供 tests/test_example_trace.py 做契约一致性验收。",
+  "generated_at": "2026-11-26T18:25:32.873558+00:00",
+  "generator": "scripts/export_trace.py",
+  "provider": "mock",
+  "material_id": "MAT-001",
+  "trace_id": "T-20261126-0001",
+  "selected_rec": "R-001",
+  "state": {
+    "task_id": "TASK-20261126-4796",
+    "trace_id": "T-20261126-0001",
+    "material_id": "MAT-001",
+    "status": "completed",
+    "trace": [
+      {
+        "node": "observe",
+        "output": {
+          "status": "running",
+          "observation_plan": [
+            {
+              "tool": "erp.get_kit_status",
+              "args": {
+                "material_id": "MAT-001"
+              },
+              "reason": "规则补全：确认 ERP 状态"
+            },
+            {
+              "tool": "wms.get_physical_stock",
+              "args": {
+                "material_id": "MAT-001"
+              },
+              "reason": "规则补全：确认 WMS 状态"
+            },
+            {
+              "tool": "mes.get_wip_status",
+              "args": {
+                "material_id": "MAT-001"
+              },
+              "reason": "规则补全：确认 MES 状态"
+            },
+            {
+              "tool": "srm.get_lead_time",
+              "args": {
+                "material_id": "MAT-001"
+              },
+              "reason": "规则补全：确认 SRM 状态"
+            }
+          ],
+          "states": {
+            "ERP": {
+              "material_id": "MAT-001",
+              "system": "ERP",
+              "as_of": "2026-11-26T18:25:32.599997Z",
+              "source_status": "fresh",
+              "payload": {
+                "kit_ready": true,
+                "available_qty": 120,
+                "planned_available": 190,
+                "in_transit": 40,
+                "in_production": 30,
+                "reserved": 10
+              },
+              "raw": {
+                "material_id": "MAT-001",
+                "system": "ERP",
+                "as_of": "2026-11-26T18:25:32.599997+00:00",
+                "source_status": "fresh",
+                "kit_ready": true,
+                "available_qty": 120,
+                "planned_available": 190,
+                "in_transit": 40,
+                "in_production": 30,
+                "reserved": 10
+              }
+            },
+            "WMS": {
+              "material_id": "MAT-001",
+              "system": "WMS",
+              "as_of": "2026-11-26T18:25:32.623943Z",
+              "source_status": "fresh",
+              "payload": {
+                "physical_available": 0,
+                "receiving_pending": 40,
+                "quality_frozen": 0,
+                "expired_qty": 0,
+                "reserved": 0,
+                "other_warehouse_qty": 40
+              },
+              "raw": {
+                "material_id": "MAT-001",
+                "system": "WMS",
+                "as_of": "2026-11-26T18:25:32.623943+00:00",
+                "source_status": "fresh",
+                "physical_available": 0,
+                "receiving_pending": 40,
+                "quality_frozen": 0,
+                "expired_qty": 0,
+                "reserved": 0,
+                "other_warehouse_qty": 40
+              }
+            },
+            "MES": {
+              "material_id": "MAT-001",
+              "system": "MES",
+              "as_of": "2026-11-26T18:25:32.647816Z",
+              "source_status": "fresh",
+              "payload": {
+                "wip_status": "in_progress",
+                "wip_qty": 30,
+                "work_order_id": "WO-5001",
+                "expected_completion": "2026-11-28T18:25:32.647816+00:00"
+              },
+              "raw": {
+                "material_id": "MAT-001",
+                "system": "MES",
+                "as_of": "2026-11-26T18:25:32.647816+00:00",
+                "source_status": "fresh",
+                "wip_status": "in_progress",
+                "wip_qty": 30,
+                "work_order_id": "WO-5001",
+                "expected_completion": "2026-11-28T18:25:32.647816+00:00"
+              }
+            },
+            "SRM": {
+              "material_id": "MAT-001",
+              "system": "SRM",
+              "as_of": "2026-11-26T18:25:32.672094Z",
+              "source_status": "fresh",
+              "payload": {
+                "lead_time_delayed": true,
+                "original_date": "2026-11-27T18:25:32.672094+00:00",
+                "promised_date": "2026-12-01T18:25:32.672094+00:00",
+                "supplier_confirm_status": "pending",
+                "po_id": "PO-2001"
+              },
+              "raw": {
+                "material_id": "MAT-001",
+                "system": "SRM",
+                "as_of": "2026-11-26T18:25:32.672094+00:00",
+                "source_status": "fresh",
+                "lead_time_delayed": true,
+                "original_date": "2026-11-27T18:25:32.672094+00:00",
+                "promised_date": "2026-12-01T18:25:32.672094+00:00",
+                "supplier_confirm_status": "pending",
+                "po_id": "PO-2001"
+              }
+            }
+          }
+        }
+      },
+      {
+        "node": "detect_conflict",
+        "output": {
+          "conflicts": [
+            {
+              "conflict_id": "C-planned_vs_physical-MAT-001",
+              "material_id": "MAT-001",
+              "conflict_type": "planned_vs_physical",
+              "severity": "high",
+              "description": "ERP 判齐套（available_qty=120），WMS 实物可拣量为 0",
+              "evidence": [
+                {
+                  "material_id": "MAT-001",
+                  "system": "ERP",
+                  "as_of": "2026-11-26T18:25:32.599997Z",
+                  "source_status": "fresh",
+                  "payload": {
+                    "kit_ready": true,
+                    "available_qty": 120,
+                    "planned_available": 190,
+                    "in_transit": 40,
+                    "in_production": 30,
+                    "reserved": 10
+                  },
+                  "raw": {
+                    "material_id": "MAT-001",
+                    "system": "ERP",
+                    "as_of": "2026-11-26T18:25:32.599997+00:00",
+                    "source_status": "fresh",
+                    "kit_ready": true,
+                    "available_qty": 120,
+                    "planned_available": 190,
+                    "in_transit": 40,
+                    "in_production": 30,
+                    "reserved": 10
+                  }
+                },
+                {
+                  "material_id": "MAT-001",
+                  "system": "WMS",
+                  "as_of": "2026-11-26T18:25:32.623943Z",
+                  "source_status": "fresh",
+                  "payload": {
+                    "physical_available": 0,
+                    "receiving_pending": 40,
+                    "quality_frozen": 0,
+                    "expired_qty": 0,
+                    "reserved": 0,
+                    "other_warehouse_qty": 40
+                  },
+                  "raw": {
+                    "material_id": "MAT-001",
+                    "system": "WMS",
+                    "as_of": "2026-11-26T18:25:32.623943+00:00",
+                    "source_status": "fresh",
+                    "physical_available": 0,
+                    "receiving_pending": 40,
+                    "quality_frozen": 0,
+                    "expired_qty": 0,
+                    "reserved": 0,
+                    "other_warehouse_qty": 40
+                  }
+                }
+              ],
+              "data_quality_warning": false,
+              "earliest_available_time": null
+            },
+            {
+              "conflict_id": "C-wip_not_ready-MAT-001",
+              "material_id": "MAT-001",
+              "conflict_type": "wip_not_ready",
+              "severity": "medium",
+              "description": "MES 在制状态 in_progress（30 件未完工），ERP 已计入在制 30",
+              "evidence": [
+                {
+                  "material_id": "MAT-001",
+                  "system": "ERP",
+                  "as_of": "2026-11-26T18:25:32.599997Z",
+                  "source_status": "fresh",
+                  "payload": {
+                    "kit_ready": true,
+                    "available_qty": 120,
+                    "planned_available": 190,
+                    "in_transit": 40,
+                    "in_production": 30,
+                    "reserved": 10
+                  },
+                  "raw": {
+                    "material_id": "MAT-001",
+                    "system": "ERP",
+                    "as_of": "2026-11-26T18:25:32.599997+00:00",
+                    "source_status": "fresh",
+                    "kit_ready": true,
+                    "available_qty": 120,
+                    "planned_available": 190,
+                    "in_transit": 40,
+                    "in_production": 30,
+                    "reserved": 10
+                  }
+                },
+                {
+                  "material_id": "MAT-001",
+                  "system": "MES",
+                  "as_of": "2026-11-26T18:25:32.647816Z",
+                  "source_status": "fresh",
+                  "payload": {
+                    "wip_status": "in_progress",
+                    "wip_qty": 30,
+                    "work_order_id": "WO-5001",
+                    "expected_completion": "2026-11-28T18:25:32.647816+00:00"
+                  },
+                  "raw": {
+                    "material_id": "MAT-001",
+                    "system": "MES",
+                    "as_of": "2026-11-26T18:25:32.647816+00:00",
+                    "source_status": "fresh",
+                    "wip_status": "in_progress",
+                    "wip_qty": 30,
+                    "work_order_id": "WO-5001",
+                    "expected_completion": "2026-11-28T18:25:32.647816+00:00"
+                  }
+                }
+              ],
+              "data_quality_warning": false,
+              "earliest_available_time": null
+            },
+            {
+              "conflict_id": "C-supplier_delay_unreflected-MAT-001",
+              "material_id": "MAT-001",
+              "conflict_type": "supplier_delay_unreflected",
+              "severity": "medium",
+              "description": "SRM 交期延迟（承诺交期 2026-12-01T18:25:32.672094+00:00），ERP 仍有在途 40",
+              "evidence": [
+                {
+                  "material_id": "MAT-001",
+                  "system": "ERP",
+                  "as_of": "2026-11-26T18:25:32.599997Z",
+                  "source_status": "fresh",
+                  "payload": {
+                    "kit_ready": true,
+                    "available_qty": 120,
+                    "planned_available": 190,
+                    "in_transit": 40,
+                    "in_production": 30,
+                    "reserved": 10
+                  },
+                  "raw": {
+                    "material_id": "MAT-001",
+                    "system": "ERP",
+                    "as_of": "2026-11-26T18:25:32.599997+00:00",
+                    "source_status": "fresh",
+                    "kit_ready": true,
+                    "available_qty": 120,
+                    "planned_available": 190,
+                    "in_transit": 40,
+                    "in_production": 30,
+                    "reserved": 10
+                  }
+                },
+                {
+                  "material_id": "MAT-001",
+                  "system": "SRM",
+                  "as_of": "2026-11-26T18:25:32.672094Z",
+                  "source_status": "fresh",
+                  "payload": {
+                    "lead_time_delayed": true,
+                    "original_date": "2026-11-27T18:25:32.672094+00:00",
+                    "promised_date": "2026-12-01T18:25:32.672094+00:00",
+                    "supplier_confirm_status": "pending",
+                    "po_id": "PO-2001"
+                  },
+                  "raw": {
+                    "material_id": "MAT-001",
+                    "system": "SRM",
+                    "as_of": "2026-11-26T18:25:32.672094+00:00",
+                    "source_status": "fresh",
+                    "lead_time_delayed": true,
+                    "original_date": "2026-11-27T18:25:32.672094+00:00",
+                    "promised_date": "2026-12-01T18:25:32.672094+00:00",
+                    "supplier_confirm_status": "pending",
+                    "po_id": "PO-2001"
+                  }
+                }
+              ],
+              "data_quality_warning": false,
+              "earliest_available_time": null
+            },
+            {
+              "conflict_id": "C-reservation_mismatch-MAT-001",
+              "material_id": "MAT-001",
+              "conflict_type": "reservation_mismatch",
+              "severity": "medium",
+              "description": "ERP 预留 10，WMS 锁定 0，预留口径不一致",
+              "evidence": [
+                {
+                  "material_id": "MAT-001",
+                  "system": "ERP",
+                  "as_of": "2026-11-26T18:25:32.599997Z",
+                  "source_status": "fresh",
+                  "payload": {
+                    "kit_ready": true,
+                    "available_qty": 120,
+                    "planned_available": 190,
+                    "in_transit": 40,
+                    "in_production": 30,
+                    "reserved": 10
+                  },
+                  "raw": {
+                    "material_id": "MAT-001",
+                    "system": "ERP",
+                    "as_of": "2026-11-26T18:25:32.599997+00:00",
+                    "source_status": "fresh",
+                    "kit_ready": true,
+                    "available_qty": 120,
+                    "planned_available": 190,
+                    "in_transit": 40,
+                    "in_production": 30,
+                    "reserved": 10
+                  }
+                },
+                {
+                  "material_id": "MAT-001",
+                  "system": "WMS",
+                  "as_of": "2026-11-26T18:25:32.623943Z",
+                  "source_status": "fresh",
+                  "payload": {
+                    "physical_available": 0,
+                    "receiving_pending": 40,
+                    "quality_frozen": 0,
+                    "expired_qty": 0,
+                    "reserved": 0,
+                    "other_warehouse_qty": 40
+                  },
+                  "raw": {
+                    "material_id": "MAT-001",
+                    "system": "WMS",
+                    "as_of": "2026-11-26T18:25:32.623943+00:00",
+                    "source_status": "fresh",
+                    "physical_available": 0,
+                    "receiving_pending": 40,
+                    "quality_frozen": 0,
+                    "expired_qty": 0,
+                    "reserved": 0,
+                    "other_warehouse_qty": 40
+                  }
+                }
+              ],
+              "data_quality_warning": false,
+              "earliest_available_time": null
+            }
+          ],
+          "conflict_hypotheses": [
+            {
+              "hypothesis_id": "H-001",
+              "conflict_id": "C-planned_vs_physical-MAT-001",
+              "root_cause": "WMS 收货区 40 件待上架，ERP 已按在途/在制计入计划可用",
+              "causal_chain": [
+                "receiving_pending",
+                "planned_vs_physical"
+              ],
+              "missing_evidence": [
+                "WMS 收货区上架计划时间"
+              ],
+              "suggested_queries": [
+                {
+                  "tool": "wms.get_receiving_status",
+                  "args": {
+                    "material_id": "MAT-001"
+                  }
+                }
+              ],
+              "confidence": 0.86,
+              "source": "llm"
+            },
+            {
+              "hypothesis_id": "H-002",
+              "conflict_id": "C-wip_not_ready-MAT-001",
+              "root_cause": "MES 在制 30 件尚未完工，ERP 已按在制量提前计入计划可用",
+              "causal_chain": [
+                "wip_in_progress",
+                "wip_not_ready"
+              ],
+              "missing_evidence": [
+                "MES 工单实际完工时间"
+              ],
+              "suggested_queries": [
+                {
+                  "tool": "mes.get_wip_status",
+                  "args": {
+                    "material_id": "MAT-001"
+                  }
+                }
+              ],
+              "confidence": 0.82,
+              "source": "llm"
+            }
+          ]
+        }
+      },
+      {
+        "node": "cross_validate",
+        "output": {
+          "conflicts": [
+            {
+              "conflict_id": "C-planned_vs_physical-MAT-001",
+              "material_id": "MAT-001",
+              "conflict_type": "planned_vs_physical",
+              "severity": "high",
+              "description": "ERP 判齐套（available_qty=120），WMS 实物可拣量为 0",
+              "evidence": [
+                {
+                  "material_id": "MAT-001",
+                  "system": "ERP",
+                  "as_of": "2026-11-26T18:25:32.599997Z",
+                  "source_status": "fresh",
+                  "payload": {
+                    "kit_ready": true,
+                    "available_qty": 120,
+                    "planned_available": 190,
+                    "in_transit": 40,
+                    "in_production": 30,
+                    "reserved": 10
+                  },
+                  "raw": {
+                    "material_id": "MAT-001",
+                    "system": "ERP",
+                    "as_of": "2026-11-26T18:25:32.599997+00:00",
+                    "source_status": "fresh",
+                    "kit_ready": true,
+                    "available_qty": 120,
+                    "planned_available": 190,
+                    "in_transit": 40,
+                    "in_production": 30,
+                    "reserved": 10
+                  }
+                },
+                {
+                  "material_id": "MAT-001",
+                  "system": "WMS",
+                  "as_of": "2026-11-26T18:25:32.623943Z",
+                  "source_status": "fresh",
+                  "payload": {
+                    "physical_available": 0,
+                    "receiving_pending": 40,
+                    "quality_frozen": 0,
+                    "expired_qty": 0,
+                    "reserved": 0,
+                    "other_warehouse_qty": 40
+                  },
+                  "raw": {
+                    "material_id": "MAT-001",
+                    "system": "WMS",
+                    "as_of": "2026-11-26T18:25:32.623943+00:00",
+                    "source_status": "fresh",
+                    "physical_available": 0,
+                    "receiving_pending": 40,
+                    "quality_frozen": 0,
+                    "expired_qty": 0,
+                    "reserved": 0,
+                    "other_warehouse_qty": 40
+                  }
+                }
+              ],
+              "data_quality_warning": false,
+              "earliest_available_time": null
+            },
+            {
+              "conflict_id": "C-wip_not_ready-MAT-001",
+              "material_id": "MAT-001",
+              "conflict_type": "wip_not_ready",
+              "severity": "medium",
+              "description": "MES 在制状态 in_progress（30 件未完工），ERP 已计入在制 30",
+              "evidence": [
+                {
+                  "material_id": "MAT-001",
+                  "system": "ERP",
+                  "as_of": "2026-11-26T18:25:32.599997Z",
+                  "source_status": "fresh",
+                  "payload": {
+                    "kit_ready": true,
+                    "available_qty": 120,
+                    "planned_available": 190,
+                    "in_transit": 40,
+                    "in_production": 30,
+                    "reserved": 10
+                  },
+                  "raw": {
+                    "material_id": "MAT-001",
+                    "system": "ERP",
+                    "as_of": "2026-11-26T18:25:32.599997+00:00",
+                    "source_status": "fresh",
+                    "kit_ready": true,
+                    "available_qty": 120,
+                    "planned_available": 190,
+                    "in_transit": 40,
+                    "in_production": 30,
+                    "reserved": 10
+                  }
+                },
+                {
+                  "material_id": "MAT-001",
+                  "system": "MES",
+                  "as_of": "2026-11-26T18:25:32.647816Z",
+                  "source_status": "fresh",
+                  "payload": {
+                    "wip_status": "in_progress",
+                    "wip_qty": 30,
+                    "work_order_id": "WO-5001",
+                    "expected_completion": "2026-11-28T18:25:32.647816+00:00"
+                  },
+                  "raw": {
+                    "material_id": "MAT-001",
+                    "system": "MES",
+                    "as_of": "2026-11-26T18:25:32.647816+00:00",
+                    "source_status": "fresh",
+                    "wip_status": "in_progress",
+                    "wip_qty": 30,
+                    "work_order_id": "WO-5001",
+                    "expected_completion": "2026-11-28T18:25:32.647816+00:00"
+                  }
+                }
+              ],
+              "data_quality_warning": false,
+              "earliest_available_time": "2026-11-28T18:25:32.647816Z"
+            },
+            {
+              "conflict_id": "C-supplier_delay_unreflected-MAT-001",
+              "material_id": "MAT-001",
+              "conflict_type": "supplier_delay_unreflected",
+              "severity": "medium",
+              "description": "SRM 交期延迟（承诺交期 2026-12-01T18:25:32.672094+00:00），ERP 仍有在途 40",
+              "evidence": [
+                {
+                  "material_id": "MAT-001",
+                  "system": "ERP",
+                  "as_of": "2026-11-26T18:25:32.599997Z",
+                  "source_status": "fresh",
+                  "payload": {
+                    "kit_ready": true,
+                    "available_qty": 120,
+                    "planned_available": 190,
+                    "in_transit": 40,
+                    "in_production": 30,
+                    "reserved": 10
+                  },
+                  "raw": {
+                    "material_id": "MAT-001",
+                    "system": "ERP",
+                    "as_of": "2026-11-26T18:25:32.599997+00:00",
+                    "source_status": "fresh",
+                    "kit_ready": true,
+                    "available_qty": 120,
+                    "planned_available": 190,
+                    "in_transit": 40,
+                    "in_production": 30,
+                    "reserved": 10
+                  }
+                },
+                {
+                  "material_id": "MAT-001",
+                  "system": "SRM",
+                  "as_of": "2026-11-26T18:25:32.672094Z",
+                  "source_status": "fresh",
+                  "payload": {
+                    "lead_time_delayed": true,
+                    "original_date": "2026-11-27T18:25:32.672094+00:00",
+                    "promised_date": "2026-12-01T18:25:32.672094+00:00",
+                    "supplier_confirm_status": "pending",
+                    "po_id": "PO-2001"
+                  },
+                  "raw": {
+                    "material_id": "MAT-001",
+                    "system": "SRM",
+                    "as_of": "2026-11-26T18:25:32.672094+00:00",
+                    "source_status": "fresh",
+                    "lead_time_delayed": true,
+                    "original_date": "2026-11-27T18:25:32.672094+00:00",
+                    "promised_date": "2026-12-01T18:25:32.672094+00:00",
+                    "supplier_confirm_status": "pending",
+                    "po_id": "PO-2001"
+                  }
+                }
+              ],
+              "data_quality_warning": false,
+              "earliest_available_time": "2026-12-01T18:25:32.672094Z"
+            },
+            {
+              "conflict_id": "C-reservation_mismatch-MAT-001",
+              "material_id": "MAT-001",
+              "conflict_type": "reservation_mismatch",
+              "severity": "medium",
+              "description": "ERP 预留 10，WMS 锁定 0，预留口径不一致",
+              "evidence": [
+                {
+                  "material_id": "MAT-001",
+                  "system": "ERP",
+                  "as_of": "2026-11-26T18:25:32.599997Z",
+                  "source_status": "fresh",
+                  "payload": {
+                    "kit_ready": true,
+                    "available_qty": 120,
+                    "planned_available": 190,
+                    "in_transit": 40,
+                    "in_production": 30,
+                    "reserved": 10
+                  },
+                  "raw": {
+                    "material_id": "MAT-001",
+                    "system": "ERP",
+                    "as_of": "2026-11-26T18:25:32.599997+00:00",
+                    "source_status": "fresh",
+                    "kit_ready": true,
+                    "available_qty": 120,
+                    "planned_available": 190,
+                    "in_transit": 40,
+                    "in_production": 30,
+                    "reserved": 10
+                  }
+                },
+                {
+                  "material_id": "MAT-001",
+                  "system": "WMS",
+                  "as_of": "2026-11-26T18:25:32.623943Z",
+                  "source_status": "fresh",
+                  "payload": {
+                    "physical_available": 0,
+                    "receiving_pending": 40,
+                    "quality_frozen": 0,
+                    "expired_qty": 0,
+                    "reserved": 0,
+                    "other_warehouse_qty": 40
+                  },
+                  "raw": {
+                    "material_id": "MAT-001",
+                    "system": "WMS",
+                    "as_of": "2026-11-26T18:25:32.623943+00:00",
+                    "source_status": "fresh",
+                    "physical_available": 0,
+                    "receiving_pending": 40,
+                    "quality_frozen": 0,
+                    "expired_qty": 0,
+                    "reserved": 0,
+                    "other_warehouse_qty": 40
+                  }
+                }
+              ],
+              "data_quality_warning": false,
+              "earliest_available_time": null
+            }
+          ],
+          "manual_review": false,
+          "manual_review_reason": null
+        }
+      },
+      {
+        "node": "recommend",
+        "output": {
+          "status": "waiting_selection",
+          "recommendations": [
+            {
+              "rec_id": "R-001",
+              "action_type": "cross_warehouse_transfer",
+              "tool_name": "wms.transfer_stock",
+              "tool_args": {
+                "from_warehouse": "WH-B",
+                "to_warehouse": "WH-A",
+                "material_id": "MAT-001",
+                "qty": 40
+              },
+              "read_only": false,
+              "description": "从 B 仓调拨 40 件到 A 仓，满足本周排产",
+              "impact_scope": "订单 SO-1001/1002",
+              "confidence": 0.82,
+              "evidence_refs": [
+                "C-planned_vs_physical-MAT-001",
+                "C-reservation_mismatch-MAT-001"
+              ],
+              "risk_level": "high",
+              "requires_approval": true,
+              "source": "llm",
+              "reasoning": "其他仓可调拨 40 件，可立即覆盖 WMS 实物缺口",
+              "expected_effect": "WMS 实物可拣 +40",
+              "llm_confidence_raw": 0.82,
+              "validation_status": "valid"
+            },
+            {
+              "rec_id": "R-002",
+              "action_type": "escalate_supplier",
+              "tool_name": "srm.send_escalation",
+              "tool_args": {
+                "po_id": "PO-2001",
+                "supplier_id": "SUP-001",
+                "material_id": "MAT-001",
+                "target_date": "2026-11-28T18:25:32.647816+00:00"
+              },
+              "read_only": false,
+              "description": "催 SRM 供应商提前交期，缓解在途延迟对计划的影响",
+              "impact_scope": "采购单 PO-2001",
+              "confidence": 0.78,
+              "evidence_refs": [
+                "C-supplier_delay_unreflected-MAT-001"
+              ],
+              "risk_level": "medium",
+              "requires_approval": true,
+              "source": "llm",
+              "reasoning": "供应商确认状态为待确认，交期延迟已影响计划",
+              "expected_effect": "在途量提前到货，缩小计划与实物的时间差",
+              "llm_confidence_raw": 0.78,
+              "validation_status": "valid"
+            },
+            {
+              "rec_id": "R-003",
+              "action_type": "delay_schedule",
+              "tool_name": "erp.adjust_schedule",
+              "tool_args": {
+                "order_id": "SO-1001",
+                "material_id": "MAT-001",
+                "new_schedule_date": "2026-12-01T18:25:32.672094+00:00"
+              },
+              "read_only": false,
+              "description": "将订单排产延后至最早可齐套时间，避免缺料停线",
+              "impact_scope": "订单 SO-1001",
+              "confidence": 0.65,
+              "evidence_refs": [
+                "C-planned_vs_physical-MAT-001",
+                "C-wip_not_ready-MAT-001",
+                "C-supplier_delay_unreflected-MAT-001"
+              ],
+              "risk_level": "high",
+              "requires_approval": true,
+              "source": "llm",
+              "reasoning": "若调拨与催交均不可行，延后是兜底",
+              "expected_effect": "避免缺料停线，交付日期后移",
+              "llm_confidence_raw": 0.65,
+              "validation_status": "valid"
+            }
+          ],
+          "auxiliary_recommendations": [
+            {
+              "rec_id": "R-AUX-001",
+              "action_type": "check_wms_receiving",
+              "tool_name": "wms.get_receiving_status",
+              "tool_args": {
+                "material_id": "MAT-001"
+              },
+              "read_only": true,
+              "description": "核查 WMS 收货区 40 件待上架物料，确认上架时间",
+              "impact_scope": "WMS WH-A 收货区",
+              "confidence": 0.9,
+              "evidence_refs": [
+                "C-planned_vs_physical-MAT-001"
+              ],
+              "risk_level": "low",
+              "requires_approval": false,
+              "source": "llm",
+              "reasoning": "收货待上架量 40 与实物缺口吻合",
+              "expected_effect": "确认可上架时间，支撑调拨与选型决策",
+              "llm_confidence_raw": 0.9,
+              "validation_status": "valid"
+            }
+          ],
+          "case_memory_refs": [],
+          "llm_mode": "llm"
+        }
+      },
+      {
+        "node": "route_approval",
+        "output": {
+          "status": "waiting_approval",
+          "kind": "pending",
+          "approval_request_id": "dfbfff7c-0128-4de3-b4b8-70355e0140eb",
+          "approval_status": "pending",
+          "tool_name": "wms.transfer_stock",
+          "args": {
+            "from_warehouse": "WH-B",
+            "material_id": "MAT-001",
+            "qty": 40,
+            "to_warehouse": "WH-A"
+          },
+          "args_hash": "39ba05b675f735d31a3594494abee39efa79c8c06dfc5a6ce7e28ff8cffc0992"
+        }
+      },
+      {
+        "node": "execute_write",
+        "output": {
+          "status": "executing",
+          "approval_status": "approved",
+          "tool": "wms.transfer_stock",
+          "args": {
+            "from_warehouse": "WH-B",
+            "to_warehouse": "WH-A",
+            "material_id": "MAT-001",
+            "qty": 40
+          },
+          "result": {
+            "ok": true,
+            "trace_id": "T-20261126-0001",
+            "transfer_id": "TR-3001",
+            "new_physical_available": 40,
+            "new_other_warehouse_qty": 0
+          }
+        }
+      },
+      {
+        "node": "verify",
+        "output": {
+          "verify_result": {
+            "WMS": {
+              "before": 0.0,
+              "expected": 40,
+              "after_mock": 40,
+              "written_back": false
+            },
+            "ERP": {
+              "before": 120.0,
+              "expected": 120.0,
+              "after_mock": 120.0,
+              "written_back": false
+            },
+            "MES": {
+              "before": 30.0,
+              "expected": 30.0,
+              "after_mock": 30.0,
+              "written_back": false
+            },
+            "SRM": {
+              "before": 40.0,
+              "expected": 40.0,
+              "after_mock": 40.0,
+              "written_back": false
+            },
+            "note": "WMS 实物可拣量 0.0 → 40（模拟）；其他仓调拨后 0；演示环境只做模拟更新，未回写真实系统；点侧边栏「重置演示数据」或重启服务可恢复初始值",
+            "read_only": false
+          },
+          "status": "completed"
+        }
+      },
+      {
+        "node": "reflect",
+        "output": {
+          "summary": "矛盾 4 项（计划齐套 vs 实物无货、在制未完工、供应商延迟未同步、预留口径不一致）；大模型归因 2 条，主建议 3 条、辅助核查 1 条；采纳建议 R-001 并审批通过执行，WMS 实物 +40，其余系统未回写；案例已写入记忆。",
+          "status": "completed",
+          "case_memory_refs": [
+            "CASE-20261126-182532"
+          ]
+        }
+      }
+    ],
+    "states": {
+      "ERP": {
+        "material_id": "MAT-001",
+        "system": "ERP",
+        "as_of": "2026-11-26T18:25:32.599997Z",
+        "source_status": "fresh",
+        "payload": {
+          "kit_ready": true,
+          "available_qty": 120,
+          "planned_available": 190,
+          "in_transit": 40,
+          "in_production": 30,
+          "reserved": 10
+        },
+        "raw": {
+          "material_id": "MAT-001",
+          "system": "ERP",
+          "as_of": "2026-11-26T18:25:32.599997+00:00",
+          "source_status": "fresh",
+          "kit_ready": true,
+          "available_qty": 120,
+          "planned_available": 190,
+          "in_transit": 40,
+          "in_production": 30,
+          "reserved": 10
+        }
+      },
+      "WMS": {
+        "material_id": "MAT-001",
+        "system": "WMS",
+        "as_of": "2026-11-26T18:25:32.623943Z",
+        "source_status": "fresh",
+        "payload": {
+          "physical_available": 0,
+          "receiving_pending": 40,
+          "quality_frozen": 0,
+          "expired_qty": 0,
+          "reserved": 0,
+          "other_warehouse_qty": 40
+        },
+        "raw": {
+          "material_id": "MAT-001",
+          "system": "WMS",
+          "as_of": "2026-11-26T18:25:32.623943+00:00",
+          "source_status": "fresh",
+          "physical_available": 0,
+          "receiving_pending": 40,
+          "quality_frozen": 0,
+          "expired_qty": 0,
+          "reserved": 0,
+          "other_warehouse_qty": 40
+        }
+      },
+      "MES": {
+        "material_id": "MAT-001",
+        "system": "MES",
+        "as_of": "2026-11-26T18:25:32.647816Z",
+        "source_status": "fresh",
+        "payload": {
+          "wip_status": "in_progress",
+          "wip_qty": 30,
+          "work_order_id": "WO-5001",
+          "expected_completion": "2026-11-28T18:25:32.647816+00:00"
+        },
+        "raw": {
+          "material_id": "MAT-001",
+          "system": "MES",
+          "as_of": "2026-11-26T18:25:32.647816+00:00",
+          "source_status": "fresh",
+          "wip_status": "in_progress",
+          "wip_qty": 30,
+          "work_order_id": "WO-5001",
+          "expected_completion": "2026-11-28T18:25:32.647816+00:00"
+        }
+      },
+      "SRM": {
+        "material_id": "MAT-001",
+        "system": "SRM",
+        "as_of": "2026-11-26T18:25:32.672094Z",
+        "source_status": "fresh",
+        "payload": {
+          "lead_time_delayed": true,
+          "original_date": "2026-11-27T18:25:32.672094+00:00",
+          "promised_date": "2026-12-01T18:25:32.672094+00:00",
+          "supplier_confirm_status": "pending",
+          "po_id": "PO-2001"
+        },
+        "raw": {
+          "material_id": "MAT-001",
+          "system": "SRM",
+          "as_of": "2026-11-26T18:25:32.672094+00:00",
+          "source_status": "fresh",
+          "lead_time_delayed": true,
+          "original_date": "2026-11-27T18:25:32.672094+00:00",
+          "promised_date": "2026-12-01T18:25:32.672094+00:00",
+          "supplier_confirm_status": "pending",
+          "po_id": "PO-2001"
+        }
+      }
+    },
+    "conflicts": [
+      {
+        "conflict_id": "C-planned_vs_physical-MAT-001",
+        "material_id": "MAT-001",
+        "conflict_type": "planned_vs_physical",
+        "severity": "high",
+        "description": "ERP 判齐套（available_qty=120），WMS 实物可拣量为 0",
+        "evidence": [
+          {
+            "material_id": "MAT-001",
+            "system": "ERP",
+            "as_of": "2026-11-26T18:25:32.599997Z",
+            "source_status": "fresh",
+            "payload": {
+              "kit_ready": true,
+              "available_qty": 120,
+              "planned_available": 190,
+              "in_transit": 40,
+              "in_production": 30,
+              "reserved": 10
+            },
+            "raw": {
+              "material_id": "MAT-001",
+              "system": "ERP",
+              "as_of": "2026-11-26T18:25:32.599997+00:00",
+              "source_status": "fresh",
+              "kit_ready": true,
+              "available_qty": 120,
+              "planned_available": 190,
+              "in_transit": 40,
+              "in_production": 30,
+              "reserved": 10
+            }
+          },
+          {
+            "material_id": "MAT-001",
+            "system": "WMS",
+            "as_of": "2026-11-26T18:25:32.623943Z",
+            "source_status": "fresh",
+            "payload": {
+              "physical_available": 0,
+              "receiving_pending": 40,
+              "quality_frozen": 0,
+              "expired_qty": 0,
+              "reserved": 0,
+              "other_warehouse_qty": 40
+            },
+            "raw": {
+              "material_id": "MAT-001",
+              "system": "WMS",
+              "as_of": "2026-11-26T18:25:32.623943+00:00",
+              "source_status": "fresh",
+              "physical_available": 0,
+              "receiving_pending": 40,
+              "quality_frozen": 0,
+              "expired_qty": 0,
+              "reserved": 0,
+              "other_warehouse_qty": 40
+            }
+          }
+        ],
+        "data_quality_warning": false,
+        "earliest_available_time": null
+      },
+      {
+        "conflict_id": "C-wip_not_ready-MAT-001",
+        "material_id": "MAT-001",
+        "conflict_type": "wip_not_ready",
+        "severity": "medium",
+        "description": "MES 在制状态 in_progress（30 件未完工），ERP 已计入在制 30",
+        "evidence": [
+          {
+            "material_id": "MAT-001",
+            "system": "ERP",
+            "as_of": "2026-11-26T18:25:32.599997Z",
+            "source_status": "fresh",
+            "payload": {
+              "kit_ready": true,
+              "available_qty": 120,
+              "planned_available": 190,
+              "in_transit": 40,
+              "in_production": 30,
+              "reserved": 10
+            },
+            "raw": {
+              "material_id": "MAT-001",
+              "system": "ERP",
+              "as_of": "2026-11-26T18:25:32.599997+00:00",
+              "source_status": "fresh",
+              "kit_ready": true,
+              "available_qty": 120,
+              "planned_available": 190,
+              "in_transit": 40,
+              "in_production": 30,
+              "reserved": 10
+            }
+          },
+          {
+            "material_id": "MAT-001",
+            "system": "MES",
+            "as_of": "2026-11-26T18:25:32.647816Z",
+            "source_status": "fresh",
+            "payload": {
+              "wip_status": "in_progress",
+              "wip_qty": 30,
+              "work_order_id": "WO-5001",
+              "expected_completion": "2026-11-28T18:25:32.647816+00:00"
+            },
+            "raw": {
+              "material_id": "MAT-001",
+              "system": "MES",
+              "as_of": "2026-11-26T18:25:32.647816+00:00",
+              "source_status": "fresh",
+              "wip_status": "in_progress",
+              "wip_qty": 30,
+              "work_order_id": "WO-5001",
+              "expected_completion": "2026-11-28T18:25:32.647816+00:00"
+            }
+          }
+        ],
+        "data_quality_warning": false,
+        "earliest_available_time": "2026-11-28T18:25:32.647816Z"
+      },
+      {
+        "conflict_id": "C-supplier_delay_unreflected-MAT-001",
+        "material_id": "MAT-001",
+        "conflict_type": "supplier_delay_unreflected",
+        "severity": "medium",
+        "description": "SRM 交期延迟（承诺交期 2026-12-01T18:25:32.672094+00:00），ERP 仍有在途 40",
+        "evidence": [
+          {
+            "material_id": "MAT-001",
+            "system": "ERP",
+            "as_of": "2026-11-26T18:25:32.599997Z",
+            "source_status": "fresh",
+            "payload": {
+              "kit_ready": true,
+              "available_qty": 120,
+              "planned_available": 190,
+              "in_transit": 40,
+              "in_production": 30,
+              "reserved": 10
+            },
+            "raw": {
+              "material_id": "MAT-001",
+              "system": "ERP",
+              "as_of": "2026-11-26T18:25:32.599997+00:00",
+              "source_status": "fresh",
+              "kit_ready": true,
+              "available_qty": 120,
+              "planned_available": 190,
+              "in_transit": 40,
+              "in_production": 30,
+              "reserved": 10
+            }
+          },
+          {
+            "material_id": "MAT-001",
+            "system": "SRM",
+            "as_of": "2026-11-26T18:25:32.672094Z",
+            "source_status": "fresh",
+            "payload": {
+              "lead_time_delayed": true,
+              "original_date": "2026-11-27T18:25:32.672094+00:00",
+              "promised_date": "2026-12-01T18:25:32.672094+00:00",
+              "supplier_confirm_status": "pending",
+              "po_id": "PO-2001"
+            },
+            "raw": {
+              "material_id": "MAT-001",
+              "system": "SRM",
+              "as_of": "2026-11-26T18:25:32.672094+00:00",
+              "source_status": "fresh",
+              "lead_time_delayed": true,
+              "original_date": "2026-11-27T18:25:32.672094+00:00",
+              "promised_date": "2026-12-01T18:25:32.672094+00:00",
+              "supplier_confirm_status": "pending",
+              "po_id": "PO-2001"
+            }
+          }
+        ],
+        "data_quality_warning": false,
+        "earliest_available_time": "2026-12-01T18:25:32.672094Z"
+      },
+      {
+        "conflict_id": "C-reservation_mismatch-MAT-001",
+        "material_id": "MAT-001",
+        "conflict_type": "reservation_mismatch",
+        "severity": "medium",
+        "description": "ERP 预留 10，WMS 锁定 0，预留口径不一致",
+        "evidence": [
+          {
+            "material_id": "MAT-001",
+            "system": "ERP",
+            "as_of": "2026-11-26T18:25:32.599997Z",
+            "source_status": "fresh",
+            "payload": {
+              "kit_ready": true,
+              "available_qty": 120,
+              "planned_available": 190,
+              "in_transit": 40,
+              "in_production": 30,
+              "reserved": 10
+            },
+            "raw": {
+              "material_id": "MAT-001",
+              "system": "ERP",
+              "as_of": "2026-11-26T18:25:32.599997+00:00",
+              "source_status": "fresh",
+              "kit_ready": true,
+              "available_qty": 120,
+              "planned_available": 190,
+              "in_transit": 40,
+              "in_production": 30,
+              "reserved": 10
+            }
+          },
+          {
+            "material_id": "MAT-001",
+            "system": "WMS",
+            "as_of": "2026-11-26T18:25:32.623943Z",
+            "source_status": "fresh",
+            "payload": {
+              "physical_available": 0,
+              "receiving_pending": 40,
+              "quality_frozen": 0,
+              "expired_qty": 0,
+              "reserved": 0,
+              "other_warehouse_qty": 40
+            },
+            "raw": {
+              "material_id": "MAT-001",
+              "system": "WMS",
+              "as_of": "2026-11-26T18:25:32.623943+00:00",
+              "source_status": "fresh",
+              "physical_available": 0,
+              "receiving_pending": 40,
+              "quality_frozen": 0,
+              "expired_qty": 0,
+              "reserved": 0,
+              "other_warehouse_qty": 40
+            }
+          }
+        ],
+        "data_quality_warning": false,
+        "earliest_available_time": null
+      }
+    ],
+    "conflict_hypotheses": [
+      {
+        "hypothesis_id": "H-001",
+        "conflict_id": "C-planned_vs_physical-MAT-001",
+        "root_cause": "WMS 收货区 40 件待上架，ERP 已按在途/在制计入计划可用",
+        "causal_chain": [
+          "receiving_pending",
+          "planned_vs_physical"
+        ],
+        "missing_evidence": [
+          "WMS 收货区上架计划时间"
+        ],
+        "suggested_queries": [
+          {
+            "tool": "wms.get_receiving_status",
+            "args": {
+              "material_id": "MAT-001"
+            }
+          }
+        ],
+        "confidence": 0.86,
+        "source": "llm"
+      },
+      {
+        "hypothesis_id": "H-002",
+        "conflict_id": "C-wip_not_ready-MAT-001",
+        "root_cause": "MES 在制 30 件尚未完工，ERP 已按在制量提前计入计划可用",
+        "causal_chain": [
+          "wip_in_progress",
+          "wip_not_ready"
+        ],
+        "missing_evidence": [
+          "MES 工单实际完工时间"
+        ],
+        "suggested_queries": [
+          {
+            "tool": "mes.get_wip_status",
+            "args": {
+              "material_id": "MAT-001"
+            }
+          }
+        ],
+        "confidence": 0.82,
+        "source": "llm"
+      }
+    ],
+    "recommendations": [
+      {
+        "rec_id": "R-001",
+        "action_type": "cross_warehouse_transfer",
+        "tool_name": "wms.transfer_stock",
+        "tool_args": {
+          "from_warehouse": "WH-B",
+          "to_warehouse": "WH-A",
+          "material_id": "MAT-001",
+          "qty": 40
+        },
+        "read_only": false,
+        "description": "从 B 仓调拨 40 件到 A 仓，满足本周排产",
+        "impact_scope": "订单 SO-1001/1002",
+        "confidence": 0.82,
+        "evidence_refs": [
+          "C-planned_vs_physical-MAT-001",
+          "C-reservation_mismatch-MAT-001"
+        ],
+        "risk_level": "high",
+        "requires_approval": true,
+        "source": "llm",
+        "reasoning": "其他仓可调拨 40 件，可立即覆盖 WMS 实物缺口",
+        "expected_effect": "WMS 实物可拣 +40",
+        "llm_confidence_raw": 0.82,
+        "validation_status": "valid"
+      },
+      {
+        "rec_id": "R-002",
+        "action_type": "escalate_supplier",
+        "tool_name": "srm.send_escalation",
+        "tool_args": {
+          "po_id": "PO-2001",
+          "supplier_id": "SUP-001",
+          "material_id": "MAT-001",
+          "target_date": "2026-11-28T18:25:32.647816+00:00"
+        },
+        "read_only": false,
+        "description": "催 SRM 供应商提前交期，缓解在途延迟对计划的影响",
+        "impact_scope": "采购单 PO-2001",
+        "confidence": 0.78,
+        "evidence_refs": [
+          "C-supplier_delay_unreflected-MAT-001"
+        ],
+        "risk_level": "medium",
+        "requires_approval": true,
+        "source": "llm",
+        "reasoning": "供应商确认状态为待确认，交期延迟已影响计划",
+        "expected_effect": "在途量提前到货，缩小计划与实物的时间差",
+        "llm_confidence_raw": 0.78,
+        "validation_status": "valid"
+      },
+      {
+        "rec_id": "R-003",
+        "action_type": "delay_schedule",
+        "tool_name": "erp.adjust_schedule",
+        "tool_args": {
+          "order_id": "SO-1001",
+          "material_id": "MAT-001",
+          "new_schedule_date": "2026-12-01T18:25:32.672094+00:00"
+        },
+        "read_only": false,
+        "description": "将订单排产延后至最早可齐套时间，避免缺料停线",
+        "impact_scope": "订单 SO-1001",
+        "confidence": 0.65,
+        "evidence_refs": [
+          "C-planned_vs_physical-MAT-001",
+          "C-wip_not_ready-MAT-001",
+          "C-supplier_delay_unreflected-MAT-001"
+        ],
+        "risk_level": "high",
+        "requires_approval": true,
+        "source": "llm",
+        "reasoning": "若调拨与催交均不可行，延后是兜底",
+        "expected_effect": "避免缺料停线，交付日期后移",
+        "llm_confidence_raw": 0.65,
+        "validation_status": "valid"
+      }
+    ],
+    "auxiliary_recommendations": [
+      {
+        "rec_id": "R-AUX-001",
+        "action_type": "check_wms_receiving",
+        "tool_name": "wms.get_receiving_status",
+        "tool_args": {
+          "material_id": "MAT-001"
+        },
+        "read_only": true,
+        "description": "核查 WMS 收货区 40 件待上架物料，确认上架时间",
+        "impact_scope": "WMS WH-A 收货区",
+        "confidence": 0.9,
+        "evidence_refs": [
+          "C-planned_vs_physical-MAT-001"
+        ],
+        "risk_level": "low",
+        "requires_approval": false,
+        "source": "llm",
+        "reasoning": "收货待上架量 40 与实物缺口吻合",
+        "expected_effect": "确认可上架时间，支撑调拨与选型决策",
+        "llm_confidence_raw": 0.9,
+        "validation_status": "valid"
+      }
+    ],
+    "selected_rec": "R-001",
+    "approval_request_id": "dfbfff7c-0128-4de3-b4b8-70355e0140eb",
+    "approval_status": "approved",
+    "final_action_result": {
+      "ok": true,
+      "trace_id": "T-20261126-0001",
+      "transfer_id": "TR-3001",
+      "new_physical_available": 40,
+      "new_other_warehouse_qty": 0
+    },
+    "verify_result": {
+      "WMS": {
+        "before": 0.0,
+        "expected": 40,
+        "after_mock": 40,
+        "written_back": false
+      },
+      "ERP": {
+        "before": 120.0,
+        "expected": 120.0,
+        "after_mock": 120.0,
+        "written_back": false
+      },
+      "MES": {
+        "before": 30.0,
+        "expected": 30.0,
+        "after_mock": 30.0,
+        "written_back": false
+      },
+      "SRM": {
+        "before": 40.0,
+        "expected": 40.0,
+        "after_mock": 40.0,
+        "written_back": false
+      },
+      "note": "WMS 实物可拣量 0.0 → 40（模拟）；其他仓调拨后 0；演示环境只做模拟更新，未回写真实系统；点侧边栏「重置演示数据」或重启服务可恢复初始值",
+      "read_only": false
+    },
+    "error": null,
+    "last_updated_at": "2026-11-26T18:25:32.873558+00:00",
+    "task_spec": {
+      "session_id": "S-001",
+      "material_id": "MAT-001",
+      "intent": "diagnose",
+      "focus_systems": [],
+      "time_range": null,
+      "question": null,
+      "raw_message": "MAT-001 为什么不能排产，怎么处理？",
+      "parse_source": "api"
+    },
+    "llm_mode": "llm",
+    "llm_trace": [
+      {
+        "node": "plan_observation",
+        "mode": "llm",
+        "steps": 3
+      },
+      {
+        "node": "hypothesize_conflicts",
+        "mode": "llm",
+        "accepted": 2
+      },
+      {
+        "node": "propose_recommendations",
+        "mode": "llm",
+        "accepted": 4,
+        "discarded": []
+      },
+      {
+        "node": "reflect",
+        "mode": "llm"
+      }
+    ],
+    "observation_plan": [
+      {
+        "tool": "erp.get_kit_status",
+        "args": {
+          "material_id": "MAT-001"
+        },
+        "reason": "规则补全：确认 ERP 状态"
+      },
+      {
+        "tool": "wms.get_physical_stock",
+        "args": {
+          "material_id": "MAT-001"
+        },
+        "reason": "规则补全：确认 WMS 状态"
+      },
+      {
+        "tool": "mes.get_wip_status",
+        "args": {
+          "material_id": "MAT-001"
+        },
+        "reason": "规则补全：确认 MES 状态"
+      },
+      {
+        "tool": "srm.get_lead_time",
+        "args": {
+          "material_id": "MAT-001"
+        },
+        "reason": "规则补全：确认 SRM 状态"
+      }
+    ],
+    "case_memory_refs": [
+      "CASE-20261126-182532"
+    ],
+    "llm_error": null,
+    "manual_review": false,
+    "manual_review_reason": null,
+    "route_kind": "pending",
+    "escalation_reason": null,
+    "summary": "矛盾 4 项（计划齐套 vs 实物无货、在制未完工、供应商延迟未同步、预留口径不一致）；大模型归因 2 条，主建议 3 条、辅助核查 1 条；采纳建议 R-001 并审批通过执行，WMS 实物 +40，其余系统未回写；案例已写入记忆。"
+  },
+  "approval_request": {
+    "request_id": "dfbfff7c-0128-4de3-b4b8-70355e0140eb",
+    "trace_id": "T-20261126-0001",
+    "tool_name": "wms.transfer_stock",
+    "args": {
+      "from_warehouse": "WH-B",
+      "material_id": "MAT-001",
+      "qty": 40,
+      "to_warehouse": "WH-A"
+    },
+    "args_hash": "39ba05b675f735d31a3594494abee39efa79c8c06dfc5a6ce7e28ff8cffc0992",
+    "evidence": [
+      {
+        "conflict_id": "C-planned_vs_physical-MAT-001",
+        "conflict_type": "planned_vs_physical",
+        "data_quality_warning": false,
+        "earliest_available_time": null,
+        "evidence": [
+          {
+            "as_of": "2026-11-26T18:25:32.599997+00:00",
+            "source_status": "fresh",
+            "system": "ERP"
+          },
+          {
+            "as_of": "2026-11-26T18:25:32.623943+00:00",
+            "source_status": "fresh",
+            "system": "WMS"
+          }
+        ],
+        "severity": "high",
+        "summary": "ERP 判齐套（available_qty=120），WMS 实物可拣量为 0",
+        "systems": [
+          "ERP",
+          "WMS"
+        ]
+      },
+      {
+        "conflict_id": "C-wip_not_ready-MAT-001",
+        "conflict_type": "wip_not_ready",
+        "data_quality_warning": false,
+        "earliest_available_time": "2026-11-28T18:25:32.647816+00:00",
+        "evidence": [
+          {
+            "as_of": "2026-11-26T18:25:32.599997+00:00",
+            "source_status": "fresh",
+            "system": "ERP"
+          },
+          {
+            "as_of": "2026-11-26T18:25:32.647816+00:00",
+            "source_status": "fresh",
+            "system": "MES"
+          }
+        ],
+        "severity": "medium",
+        "summary": "MES 在制状态 in_progress（30 件未完工），ERP 已计入在制 30",
+        "systems": [
+          "ERP",
+          "MES"
+        ]
+      },
+      {
+        "conflict_id": "C-supplier_delay_unreflected-MAT-001",
+        "conflict_type": "supplier_delay_unreflected",
+        "data_quality_warning": false,
+        "earliest_available_time": "2026-12-01T18:25:32.672094+00:00",
+        "evidence": [
+          {
+            "as_of": "2026-11-26T18:25:32.599997+00:00",
+            "source_status": "fresh",
+            "system": "ERP"
+          },
+          {
+            "as_of": "2026-11-26T18:25:32.672094+00:00",
+            "source_status": "fresh",
+            "system": "SRM"
+          }
+        ],
+        "severity": "medium",
+        "summary": "SRM 交期延迟（承诺交期 2026-12-01T18:25:32.672094+00:00），ERP 仍有在途 40",
+        "systems": [
+          "ERP",
+          "SRM"
+        ]
+      },
+      {
+        "conflict_id": "C-reservation_mismatch-MAT-001",
+        "conflict_type": "reservation_mismatch",
+        "data_quality_warning": false,
+        "earliest_available_time": null,
+        "evidence": [
+          {
+            "as_of": "2026-11-26T18:25:32.599997+00:00",
+            "source_status": "fresh",
+            "system": "ERP"
+          },
+          {
+            "as_of": "2026-11-26T18:25:32.623943+00:00",
+            "source_status": "fresh",
+            "system": "WMS"
+          }
+        ],
+        "severity": "medium",
+        "summary": "ERP 预留 10，WMS 锁定 0，预留口径不一致",
+        "systems": [
+          "ERP",
+          "WMS"
+        ]
+      }
+    ],
+    "recommendation": {
+      "rec_id": "R-001",
+      "action_type": "cross_warehouse_transfer",
+      "tool_name": "wms.transfer_stock",
+      "tool_args": {
+        "from_warehouse": "WH-B",
+        "material_id": "MAT-001",
+        "qty": 40,
+        "to_warehouse": "WH-A"
+      },
+      "read_only": false,
+      "description": "从 B 仓调拨 40 件到 A 仓，满足本周排产",
+      "impact_scope": "订单 SO-1001/1002",
+      "confidence": 0.82,
+      "evidence_refs": [
+        "C-planned_vs_physical-MAT-001",
+        "C-reservation_mismatch-MAT-001"
+      ],
+      "risk_level": "high",
+      "requires_approval": true,
+      "source": "llm",
+      "reasoning": "其他仓可调拨 40 件，可立即覆盖 WMS 实物缺口",
+      "expected_effect": "WMS 实物可拣 +40",
+      "llm_confidence_raw": 0.82,
+      "validation_status": "valid"
+    },
+    "llm_reasoning": "其他仓可调拨 40 件，可立即覆盖 WMS 实物缺口",
+    "status": "approved",
+    "execution_state": "used",
+    "retry_count": 0,
+    "idempotency_key": "T-20261126-0001:dfbfff7c-0128-4de3-b4b8-70355e0140eb",
+    "approver": "example-exporter",
+    "reason": null,
+    "created_at": "2026-11-26T18:25:32.741348Z",
+    "expires_at": "2026-11-26T18:30:32.763570Z"
+  }
+}

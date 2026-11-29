@@ -1,0 +1,42 @@
+{
+  "MAT-001": {
+    "material_id": "MAT-001",
+    "kit_ready": true,
+    "available_qty": 120,
+    "planned_available": 190,
+    "in_transit": 40,
+    "in_production": 30,
+    "reserved": 10,
+    "as_of": "now"
+  },
+  "MAT-002": {
+    "material_id": "MAT-002",
+    "kit_ready": true,
+    "available_qty": 80,
+    "planned_available": 100,
+    "in_transit": 0,
+    "in_production": 0,
+    "reserved": 0,
+    "as_of": "now"
+  },
+  "MAT-003": {
+    "material_id": "MAT-003",
+    "kit_ready": true,
+    "available_qty": 50,
+    "planned_available": 60,
+    "in_transit": 0,
+    "in_production": 0,
+    "reserved": 0,
+    "as_of": "now"
+  },
+  "MAT-004": {
+    "material_id": "MAT-004",
+    "kit_ready": true,
+    "available_qty": 100,
+    "planned_available": 100,
+    "in_transit": 0,
+    "in_production": 0,
+    "reserved": 0,
+    "as_of": "now"
+  }
+}

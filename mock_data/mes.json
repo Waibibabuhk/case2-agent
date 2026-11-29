@@ -1,0 +1,34 @@
+{
+  "MAT-001": {
+    "material_id": "MAT-001",
+    "wip_status": "in_progress",
+    "wip_qty": 30,
+    "work_order_id": "WO-5001",
+    "expected_completion": "now+2d",
+    "as_of": "now"
+  },
+  "MAT-002": {
+    "material_id": "MAT-002",
+    "wip_status": "completed",
+    "wip_qty": 0,
+    "work_order_id": "WO-5002",
+    "expected_completion": "now",
+    "as_of": "now"
+  },
+  "MAT-003": {
+    "material_id": "MAT-003",
+    "wip_status": "completed",
+    "wip_qty": 0,
+    "work_order_id": "WO-5003",
+    "expected_completion": "now",
+    "as_of": "now"
+  },
+  "MAT-004": {
+    "material_id": "MAT-004",
+    "wip_status": "completed",
+    "wip_qty": 0,
+    "work_order_id": "WO-5004",
+    "expected_completion": "now",
+    "as_of": "now"
+  }
+}

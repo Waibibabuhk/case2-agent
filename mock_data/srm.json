@@ -1,0 +1,38 @@
+{
+  "MAT-001": {
+    "material_id": "MAT-001",
+    "lead_time_delayed": true,
+    "original_date": "now+1d",
+    "promised_date": "now+5d",
+    "supplier_confirm_status": "pending",
+    "po_id": "PO-2001",
+    "as_of": "now"
+  },
+  "MAT-002": {
+    "material_id": "MAT-002",
+    "lead_time_delayed": false,
+    "original_date": "now+3d",
+    "promised_date": "now+3d",
+    "supplier_confirm_status": "confirmed",
+    "po_id": "PO-2002",
+    "as_of": "now"
+  },
+  "MAT-003": {
+    "material_id": "MAT-003",
+    "lead_time_delayed": false,
+    "original_date": "now+3d",
+    "promised_date": "now+3d",
+    "supplier_confirm_status": "confirmed",
+    "po_id": "PO-2003",
+    "as_of": "now"
+  },
+  "MAT-004": {
+    "material_id": "MAT-004",
+    "lead_time_delayed": false,
+    "original_date": "now+3d",
+    "promised_date": "now+3d",
+    "supplier_confirm_status": "confirmed",
+    "po_id": "PO-2004",
+    "as_of": "now"
+  }
+}

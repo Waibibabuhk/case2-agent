@@ -1,0 +1,292 @@
+{
+  "parse_task": {
+    "MAT-001": {
+      "material_id": "MAT-001",
+      "intent": "diagnose",
+      "focus_systems": [
+        "ERP",
+        "WMS",
+        "MES",
+        "SRM"
+      ],
+      "time_range": "now+7d",
+      "question": "MAT-001 账面齐套但实物不可拣，请排查四系统状态一致性"
+    },
+    "default": {
+      "material_id": "{{material_id}}",
+      "intent": "diagnose",
+      "focus_systems": [
+        "ERP",
+        "WMS",
+        "MES",
+        "SRM"
+      ],
+      "time_range": null,
+      "question": "请诊断该物料在 ERP/WMS/MES/SRM 之间的账实一致性"
+    }
+  },
+  "plan_observation": {
+    "MAT-001": {
+      "steps": [
+        {
+          "tool": "erp.get_kit_status",
+          "args": {
+            "material_id": "MAT-001"
+          },
+          "reason": "确认 ERP 计划齐套与账面可用量"
+        },
+        {
+          "tool": "wms.get_physical_stock",
+          "args": {
+            "material_id": "MAT-001"
+          },
+          "reason": "确认 WMS 实物可拣量、收货待上架与其他仓库存"
+        },
+        {
+          "tool": "mes.get_wip_status",
+          "args": {
+            "material_id": "MAT-001"
+          },
+          "reason": "确认 MES 在制进度与预计完工时间"
+        },
+        {
+          "tool": "srm.get_lead_time",
+          "args": {
+            "material_id": "MAT-001"
+          },
+          "reason": "确认 SRM 供应商交期与确认状态"
+        }
+      ]
+    },
+    "default": {
+      "steps": [
+        {
+          "tool": "erp.get_kit_status",
+          "args": {
+            "material_id": "{{material_id}}"
+          },
+          "reason": "确认 ERP 计划齐套与账面可用量"
+        },
+        {
+          "tool": "wms.get_physical_stock",
+          "args": {
+            "material_id": "{{material_id}}"
+          },
+          "reason": "确认 WMS 实物可拣量、收货待上架与其他仓库存"
+        },
+        {
+          "tool": "mes.get_wip_status",
+          "args": {
+            "material_id": "{{material_id}}"
+          },
+          "reason": "确认 MES 在制进度与预计完工时间"
+        },
+        {
+          "tool": "srm.get_lead_time",
+          "args": {
+            "material_id": "{{material_id}}"
+          },
+          "reason": "确认 SRM 供应商交期与确认状态"
+        }
+      ]
+    }
+  },
+  "hypothesize_conflicts": {
+    "MAT-001": {
+      "hypotheses": [
+        {
+          "hypothesis_id": "H-001",
+          "conflict_id": "C-planned_vs_physical-MAT-001",
+          "root_cause": "WMS 收货区 40 件待上架，ERP 已按在途/在制计入计划可用",
+          "causal_chain": [
+            "receiving_pending",
+            "planned_vs_physical"
+          ],
+          "missing_evidence": [
+            "WMS 收货区上架计划时间"
+          ],
+          "suggested_queries": [
+            {
+              "tool": "wms.get_receiving_status",
+              "args": {
+                "material_id": "MAT-001"
+              }
+            }
+          ],
+          "confidence": 0.86,
+          "source": "llm"
+        },
+        {
+          "hypothesis_id": "H-002",
+          "conflict_id": "C-wip_not_ready-MAT-001",
+          "root_cause": "MES 在制 30 件尚未完工，ERP 已按在制量提前计入计划可用",
+          "causal_chain": [
+            "wip_in_progress",
+            "wip_not_ready"
+          ],
+          "missing_evidence": [
+            "MES 工单实际完工时间"
+          ],
+          "suggested_queries": [
+            {
+              "tool": "mes.get_wip_status",
+              "args": {
+                "material_id": "MAT-001"
+              }
+            }
+          ],
+          "confidence": 0.82,
+          "source": "llm"
+        }
+      ]
+    },
+    "default": {
+      "hypotheses": [
+        {
+          "hypothesis_id": "H-001",
+          "conflict_id": "C-planned_vs_physical-{{material_id}}",
+          "root_cause": "计划可用量包含在途/在制数量，而实物侧尚未完成收货上架或完工入库",
+          "causal_chain": [
+            "receiving_pending",
+            "planned_vs_physical"
+          ],
+          "missing_evidence": [
+            "WMS 收货区上架计划时间"
+          ],
+          "suggested_queries": [
+            {
+              "tool": "wms.get_receiving_status",
+              "args": {
+                "material_id": "{{material_id}}"
+              }
+            }
+          ],
+          "confidence": 0.6,
+          "source": "llm"
+        }
+      ]
+    }
+  },
+  "propose_recommendations": {
+    "MAT-001": {
+      "candidates": [
+        {
+          "action_type": "cross_warehouse_transfer",
+          "args": {
+            "from_warehouse": "WH-B",
+            "to_warehouse": "WH-A",
+            "material_id": "MAT-001",
+            "qty": 40
+          },
+          "description": "从 B 仓调拨 40 件到 A 仓，满足本周排产",
+          "impact_scope": "订单 SO-1001/1002",
+          "evidence_refs": [
+            "C-planned_vs_physical-MAT-001",
+            "C-reservation_mismatch-MAT-001"
+          ],
+          "reasoning": "其他仓可调拨 40 件，可立即覆盖 WMS 实物缺口",
+          "expected_effect": "WMS 实物可拣 +40",
+          "confidence_raw": 0.82
+        },
+        {
+          "action_type": "escalate_supplier",
+          "args": {
+            "po_id": "PO-2001",
+            "supplier_id": "SUP-001",
+            "material_id": "MAT-001"
+          },
+          "description": "催 SRM 供应商提前交期，缓解在途延迟对计划的影响",
+          "impact_scope": "采购单 PO-2001",
+          "evidence_refs": [
+            "C-supplier_delay_unreflected-MAT-001"
+          ],
+          "reasoning": "供应商确认状态为待确认，交期延迟已影响计划",
+          "expected_effect": "在途量提前到货，缩小计划与实物的时间差",
+          "confidence_raw": 0.78
+        },
+        {
+          "action_type": "delay_schedule",
+          "args": {
+            "order_id": "SO-1001",
+            "material_id": "MAT-001"
+          },
+          "description": "将订单排产延后至最早可齐套时间，避免缺料停线",
+          "impact_scope": "订单 SO-1001",
+          "evidence_refs": [
+            "C-planned_vs_physical-MAT-001",
+            "C-wip_not_ready-MAT-001",
+            "C-supplier_delay_unreflected-MAT-001"
+          ],
+          "reasoning": "若调拨与催交均不可行，延后是兜底",
+          "expected_effect": "避免缺料停线，交付日期后移",
+          "confidence_raw": 0.65
+        },
+        {
+          "action_type": "check_wms_receiving",
+          "args": {
+            "material_id": "MAT-001"
+          },
+          "description": "核查 WMS 收货区 40 件待上架物料，确认上架时间",
+          "impact_scope": "WMS WH-A 收货区",
+          "evidence_refs": [
+            "C-planned_vs_physical-MAT-001"
+          ],
+          "reasoning": "收货待上架量 40 与实物缺口吻合",
+          "expected_effect": "确认可上架时间，支撑调拨与选型决策",
+          "confidence_raw": 0.9
+        }
+      ]
+    },
+    "default": {
+      "candidates": [
+        {
+          "action_type": "check_wms_receiving",
+          "args": {
+            "material_id": "{{material_id}}"
+          },
+          "description": "核查 {{material_id}} 在 WMS 收货区的待上架明细与预计上架时间",
+          "impact_scope": "WMS 收货区",
+          "evidence_refs": [],
+          "reasoning": "收货待上架量可能与实物缺口相关，需先补齐证据",
+          "expected_effect": "补充收货上架证据",
+          "confidence_raw": 0.6
+        },
+        {
+          "action_type": "check_wms_quality",
+          "args": {
+            "material_id": "{{material_id}}"
+          },
+          "description": "核查 {{material_id}} 在 WMS 的质检冻结与过期批次明细",
+          "impact_scope": "WMS 质检区",
+          "evidence_refs": [],
+          "reasoning": "质检冻结/过期可能压缩可用量，需排查",
+          "expected_effect": "补充质量批次证据",
+          "confidence_raw": 0.55
+        }
+      ]
+    }
+  },
+  "reflect": {
+    "MAT-001": {
+      "summary": "矛盾 4 项（计划齐套 vs 实物无货、在制未完工、供应商延迟未同步、预留口径不一致）；大模型归因 2 条，主建议 3 条、辅助核查 1 条；采纳建议 R-001 并审批通过执行，WMS 实物 +40，其余系统未回写；案例已写入记忆。"
+    },
+    "default": {
+      "summary": "物料 {{material_id}} 本次诊断完成（诊断编号：{{trace_id}}）：识别到 1 条根因猜测与 2 条只读核查建议；演示环境只做模拟更新，不会回写真实系统。"
+    }
+  },
+  "answer_question": {
+    "MAT-001": {
+      "answer": "「计划齐套 vs 实物无货」被判为“高”：ERP 显示齐套、WMS 实物可拣为 0，规则默认为高；本次数据没有过期或缺失，因此没有再次提升。其余三类（在制未完工、供应商延迟未同步、预留口径不一致）为中。该回答只读，不会修改任何状态。",
+      "evidence_refs": [
+        "C-planned_vs_physical-MAT-001",
+        "C-wip_not_ready-MAT-001",
+        "C-supplier_delay_unreflected-MAT-001",
+        "C-reservation_mismatch-MAT-001"
+      ]
+    },
+    "default": {
+      "answer": "{{material_id}} 的本次回答仅基于诊断编号 {{trace_id}} 的审计与观察数据，只读且不修改任何状态；具体矛盾与建议请以本次诊断记录为准。",
+      "evidence_refs": []
+    }
+  }
+}
